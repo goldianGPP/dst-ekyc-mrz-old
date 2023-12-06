@@ -18,6 +18,7 @@ class ErrorHandlerMiddleware:
         except BusinessException as e:
             logger.error(f"BusinessException :: {traceback.format_exc()}")
             response = {
+                "type": e.type,
                 "message": e.message,
                 "code": e.code,
                 "params": e.params,

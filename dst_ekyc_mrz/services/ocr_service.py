@@ -9,7 +9,7 @@ from .ocr_mrz_service import OcrMrzService
 from dst_ekyc_s3.service.s3_storage_service import S3StorageService
 import logging
 logger = logging.getLogger("dst-ekyc-mrz")
-pytesseract.pytesseract.tesseract_cmd = '/usr/local/tesseract-5.3.2/bin/tesseract'
+# pytesseract.pytesseract.tesseract_cmd = '/usr/local/tesseract-5.3.2/bin/tesseract'
 
 class OcrService:
 
@@ -35,5 +35,5 @@ class OcrService:
         
     def perform_ocr_mrz(self, language='eng'):
         data = self.perform_tesseract_ocr(language)
-        ocr_mrz_service = OcrMrzService()
+        ocr_mrz_service = OcrMrzService("TD3")
         return ocr_mrz_service.process(data)
