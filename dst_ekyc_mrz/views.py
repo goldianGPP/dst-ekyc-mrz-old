@@ -9,7 +9,6 @@ class OcrMrzView(generics.CreateAPIView):
         ocr_service = OcrService(request_body.get("image1"))
         result = ocr_service.perform_ocr_mrz(request_body.get("language"))
 
-        tete= 1/0
         if result:
             response = {"data": result, "message": "success", "status": status.HTTP_200_OK}
             return Response(response, status=status.HTTP_200_OK)
