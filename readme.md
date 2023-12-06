@@ -1,3 +1,6 @@
+# Install
+pip install -r requirements.txt
+
 # Catatan
 
 klo ada error ubah logging di file 'settings.py' di dalam 'main' folder
