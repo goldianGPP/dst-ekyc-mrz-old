@@ -33,47 +33,52 @@ class OcrMrzService:
 
     def processWithoutType(self, data):
         if data:
+            current_bottom = None
+            current_top = None
+            concatenated_text = ""
             for i in range(len(data["text"])):
                 text = data["text"][i].strip()
-                if text:
-                    for mrz_type, regex_patterns in MRZ_PATTERN.items():
-                        if self.mrz_type_counts[mrz_type] < len(regex_patterns):
-                            regex_pattern = regex_patterns[
-                                self.mrz_type_counts[mrz_type]
-                            ]
-                            match = re.match(regex_pattern, text)
-                            logger.info(text)
-                            if match:
-                                self.mrz_type_counts[mrz_type] += 1
-                                self.mrz_results[mrz_type]["group"].update(
-                                    self.get_matched_groups(match)
-                                )
-                                self.mrz_results[mrz_type]["pattern"].append(
-                                    regex_pattern
-                                )
-                                self.mrz_results[mrz_type]["mrz"].append(text)
+                top = data["top"][i]
+                height = data["height"][i]
+
+                if current_bottom is not None and current_top is not None:
+                    if top + height > current_bottom and top + height < current_top:
+                        concatenated_text += text
+                        continue
+                    elif top > current_top and top < current_bottom:
+                        concatenated_text += text
+                        continue
+                    else:
+                        if concatenated_text:
+                            self.processText(concatenated_text)
+                            concatenated_text = ""
+
+                current_top = top
+                current_bottom = top + height
+
+                concatenated_text += text
+
+            if concatenated_text:
+                self.processText(concatenated_text)
 
         return self.get_result()
-
-    def processWithType(self, data, mrz_type):
-        if data:
-            for i in range(len(data["text"])):
-                text = data["text"][i].strip()
-                if text:
-                    regex_patterns = MRZ_PATTERN[mrz_type]
-
-                    if self.mrz_type_counts[mrz_type] < len(regex_patterns):
-                        regex_pattern = regex_patterns[self.mrz_type_counts[mrz_type]]
-                        match = re.match(regex_pattern, text)
-                        if match:
-                            self.mrz_type_counts[mrz_type] += 1
-                            self.mrz_results[mrz_type]["group"].update(
-                                self.get_matched_groups(match)
-                            )
-                            self.mrz_results[mrz_type]["pattern"].append(regex_pattern)
-                            self.mrz_results[mrz_type]["mrz"].append(text)
-
-        return self.get_result()
+    
+    def processText(self, text):
+        for mrz_type, regex_patterns in MRZ_PATTERN.items():
+            if self.mrz_type_counts[mrz_type] < len(regex_patterns):
+                regex_pattern = regex_patterns[
+                    self.mrz_type_counts[mrz_type]
+                ]
+                match = re.match(regex_pattern, text)
+                if match:
+                    self.mrz_type_counts[mrz_type] += 1
+                    self.mrz_results[mrz_type]["group"].update(
+                        self.get_matched_groups(match)
+                    )
+                    self.mrz_results[mrz_type]["pattern"].append(
+                        regex_pattern
+                    )
+                    self.mrz_results[mrz_type]["mrz"].append(text)
 
     def get_result(self, mrz_type=None):
         detected_mrz_type = None

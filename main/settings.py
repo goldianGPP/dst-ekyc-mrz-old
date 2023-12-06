@@ -46,7 +46,10 @@ INSTALLED_APPS = [
     "dst_ekyc_s3",
 ]
 
+DEBUG_PROPAGATE_EXCEPTIONS = True
+
 MIDDLEWARE = [
+    'main.middleware.ErrorHandlerMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -142,8 +145,8 @@ LOGGING = {
         "dst-ekyc-mrz": {
             "level": "DEBUG",
             "class": "logging.handlers.TimedRotatingFileHandler",
-            # "filename": "/data/logs/dst-ekyc-mrz.log",
-            "filename": "C:/Users/USER/Documents/TEST/logs/dst-ekyc-mrz.log",
+            "filename": "/data/logs/dst-ekyc-mrz.log",
+            # "filename": "C:/Users/USER/Documents/TEST/logs/dst-ekyc-mrz.log",
             "when": "midnight",
             "backupCount": 7,
             "formatter": "verbose",

@@ -9,6 +9,7 @@ from .ocr_mrz_service import OcrMrzService
 from dst_ekyc_s3.service.s3_storage_service import S3StorageService
 import logging
 logger = logging.getLogger("dst-ekyc-mrz")
+pytesseract.pytesseract.tesseract_cmd = '/usr/local/tesseract-5.3.2/bin/tesseract'
 
 class OcrService:
 
@@ -21,7 +22,7 @@ class OcrService:
     def perform_tesseract_ocr(self, language='eng'):
         image_data = base64.b64decode(self.image)
         image_array = np.frombuffer(image_data, np.uint8)
-        image_cv = ImgUtils.correct_card_orientation(cv2.imdecode(image_array, cv2.IMREAD_COLOR))
+        image_cv = cv2.imdecode(image_array, cv2.IMREAD_COLOR)
         try:
             current_timestamp = time.time()
             formatted_time = datetime.fromtimestamp(current_timestamp).strftime('%Y_%m_%d_%H_%M_%S')
