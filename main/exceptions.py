@@ -14,4 +14,4 @@ class ResourceNotFound(BusinessException):
         self.message = message
         self.status_code = status.HTTP_404_NOT_FOUND
         self.type = "ResourceNotFound"
-        super().__init__(message)
+        super().__init__(message, status_code=self.status_code, type=self.type)
