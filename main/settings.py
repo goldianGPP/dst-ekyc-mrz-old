@@ -15,6 +15,9 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+FILE_PATH = 'C:/Users/USER/Pictures/'
+# FILE_PATH = '/teravin/temp/'
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
@@ -92,7 +95,15 @@ DATABASES = {
         'PASSWORD': 'password',
         'HOST': 'localhost',
         'PORT': '3306',
-    }
+    },
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.mysql',
+    #     'NAME': 'ekyc',
+    #     'USER': 'admin',
+    #     'PASSWORD': 'PAssw0rd',
+    #     'HOST': 'rds-ekyc-dst-test.c7mcc92kcfjx.ap-southeast-1.rds.amazonaws.com',
+    #     'PORT': '3306',
+    # },
 }
 
 
